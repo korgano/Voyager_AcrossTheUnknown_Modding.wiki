@@ -8,3 +8,38 @@ There are three tools that are known to work on the demo version of the game.
 `retoc` + `TUW GUI` is the primary tool used to unpack and pack data for use in mods.
 
 After unpacking the ZIP file, click on `Tuw_retoc.exe`.
+
+### Extracting Assets
+To extract assets from the demo, follow these steps:
+
+![Retoc configuration to extract assets from Voyager - Across the Unknown demo](https://github.com/korgano/Voyager_AcrossTheUnknown_Modding/blob/main/Media/Tutorials/retoc/Voy-Tut-Retoc-001.png?raw=true)
+
+1. Under `Input Path`, click browse and navigate to the Steam library path: `[DRIVE LETTER]:\SteamLibrary\steamapps\common\Star Trek Voyager - Across the Unknown Demo\STVoyager\Content\Paks`.
+2. Set `Output Path` to whatever folder you want to dump assets to.
+3. (OPTIONAL) Set a filter to restrict the amount of files being extracted.
+4. Set `Engine version override` to `UE5_6`.
+5. Click `Run`.
+
+The content will be extracted to `[TARGET FOLDER]\STVoyager\Content\STVoyager\[SUBFOLDER]`.
+
+
+***
+
+
+### Creating and Packing Mods
+To pack mods for the demo, follow these steps:
+
+![Retoc configuration to pack mods for Voyager - Across the Unknown demo](https://github.com/korgano/Voyager_AcrossTheUnknown_Modding/blob/main/Media/Tutorials/retoc/Voy-Tut-Retoc-002.png?raw=true)
+
+1. Create a folder called `[MODNAME]`.
+2. Paste a copy of `STVoyager\Content\STVoyager\[SUBFOLDER CONTAINING ASSETS TO MOD]` inside of folder `[MODNAME]`.
+3. Delete any unnecessary assets.
+4. Set `Input directory` to `[MODNAME]`.
+5. Set `Output .utoc file` to `[MODNAME]\Voy_[MODNAME]_P.utoc`.
+6. Set `Engine version override` to `UE5_6`.
+7. (OPTIONAL) Set `Batch file name` to `[MODNAME]` if you want to make a batch file that'll automate this task in the future.
+8. Click `Run`.
+
+# Full Game
+
+TBD - Process may not be significantly different than demo modding.
