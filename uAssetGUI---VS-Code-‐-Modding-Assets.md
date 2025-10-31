@@ -56,4 +56,55 @@ Once this is done, you can open all Voyager - Across the Unknown Retoc extracted
 
 ![Saving an Event uAsset as a JSON to edit.]()
 
-10. 
+10. Once complete, you should have JSON versions of all your target assets.
+
+![Saving an Event uAsset as a JSON to edit.]()
+
+11. Open the first event uAsset in VS Code. This will show a JSON dump of the file.
+
+![JSON dump of the first uAsset for events.]()
+
+12. Use Find/Replace to replace the old name with your intended new name.
+
+![Original event name highlighted for Replace All operation.]()
+
+![JSON File updated with new Event name.]()
+
+13. Save the file to prevent accidentally reverting the change. At this point, you can either load the file back into uAssetGUI, or stay in VS Code to edit more data. In this case, we will stay in VS Code and begin editing the quest. The first thing to change is the `EventDescription`, which is what tells you how the quest starts.
+
+![EventDescription in the JSON file.]()
+
+14. Once you're done editing the JSON, open it uAssetGUI.
+
+![Opening the edited JSON in uAssetGUI.]()
+
+15. The Event assets have a large number of variables that can be edited. This starts with `Modifier_CrewCondition`, which tracks `CrewMemberCondition`. Known values: None, Quarterless, Sick, Dead, SeverelyInjured, Injured, GravelySick.
+
+![Modifier_CrewCondition open in uAssetGUI.]()
+
+16. The next variable is `Modifier_ResourceChange`. Here, you set the type of resource required and its quantity. Multiple versions of this variable with the same `ResourceType` and different quantities are allowed. Known types: Happiness, Morale, SciencePoints, BorgNanites, Duranium, Deuterium, Tritanium.
+
+![Modifier_ResourceChange open in uAssetGUI.]()
+
+17. `STVPOIEvent` is where the `EventDescription`, `EventHeader`, and `EventImage` are set.
+
+![STVPOIEvent open in uAssetGUI.]()
+
+18. `STVPOIEventOption` is where you can set `Risk`, `OptionDescription`, `TotalResultsWeight` for how to deal with the event. `Risk` requires a `RiskType` - known values: ExtremeRisk, HighRisk, MediumRisk, LowRisk.
+
+![STVPOIEventOption open in uAssetGUI.]()
+
+19. Next is `OptionResults`, which has multiple suboptions. `ESTVResultType` controls the outcome. Known values: Terrible, Bad, Average, Good, Excellent.
+
+![OptionResults open in uAssetGUI.]()
+
+20. Some options fore quests require specific rooms to be unlocked. In the `STVPOIEventOption`, the required room will be specified inside of `[{}]`at the end of the description.
+
+![STVPOIEventOption open in uAssetGUI, with Transporter Room tagged at the end of the description.]()
+
+21. Under the `STVPOIEventOption` is `Condition`, which controls whether or not you can select the option at all. There are three main types of variables:
+
+* `EMounteaDialogConditionDataSource` - known values: CrewCondition, RoomCompletion, Resource, RoomLevel, HeroCondition, UntreatedCrew, HullIntegrity, MessHallRationsSetTo, Ability, ActiveWarpCoreLevel, HeroAssignedToRoom, ScanPOI, HasSpaceForRoom, ResearchedTechCount, ResearchSuccessChance, AwayMissionHeroStatLevel, HeroSuccessChance, OnlyBaseChance, Item, ShuttleAmount, CombatProwess, RoomState
+* `ESTVRoomType` - known values: HydroponicsBay, LargeHydroponicsBay, WasteDeassembler, ScienceLaboratory, BioLab, CrewQuarters, None, Sickbay, MainEngineering, EngineeringOffices, EnlistedQuarter, ObservationLounge, CargoBay, LargeCargoBay, OfficersQuarter, Bridge, MessHall, AstrometricLaboratory, TransporterRoom, LifeSupport, Workshop, ShieldGeneratorCompartment, PhaserArray, TorpedoLaunchBay, RuinedRoom, TacticalScannerAndSensorArray, Holodeck, NeuroElectricFieldGenerator, AutomatedRegenerationUnitFacility, Shuttlebay, SecurityComplex, EnergyBeamWeaponry, BorgMaturationChamber, EnergyDissipatorControlRoom
+* `EMounteaDialogueConditionComparison` - known values: None, LessThan, GreaterEqual, LessEqual, GreaterEqualScaled, TrueVal
+* `Value` is a `Float`, which means a decimal value is a valid entry. The `Value` applies to `EMounteaDialogConditionDataSource`.
