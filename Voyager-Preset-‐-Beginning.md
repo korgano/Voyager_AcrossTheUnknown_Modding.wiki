@@ -1,5 +1,9 @@
 This file controls the room spawning for the Voyager MSD/cutaway when the game starts.
 
+Location:
+- `Game\STVoyager\ConstructionSideview\ShipLayoutPresets`
+- `\[ModName]\STVoyager\Content\STVoyager\ConstructionSideview\ShipLayoutPresets`
+
 It is currently unclear if there could be other Voyager presets.
 
 This page will be organized in the following manner: rooms for each deck, then a unified list of all rooms on the ship.
