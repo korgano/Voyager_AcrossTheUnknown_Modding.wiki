@@ -13,7 +13,7 @@ This file controls all Life Support room variants.
 ## Shared Properties
 
 * EnergyModifiersFromTech: `/Game/STVoyager/ConstructionSideview/Data/DA_TechConfig_LifeSupportEnergyCost`
-* Level/LevelDamaged: `/Game/STVoyager/ConstructionSideview/RoomInstances/CustomRooms/LifeSupport/LevelInstance_Room_Custom_LifeSupport_Level_01.LevelInstance_Room_Custom_LifeSupport_Level_01`
+* Level/LevelDamaged: `/Game/STVoyager/ConstructionSideview/RoomInstances/CustomRooms/LifeSupport/LevelInstance_Room_Custom_LifeSupport_Level_0`
 
 ## Variants
 
