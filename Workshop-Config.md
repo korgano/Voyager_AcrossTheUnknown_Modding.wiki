@@ -5,21 +5,22 @@ This file controls all Workshop room variants.
 ## Base Properties
 
 * ItemTag: `Items.Item.Craft_Torpedo`
-* bCustomInteract: true
-* CustomInteractText: Crafting
 * MinRooms: 1
 * MaxRooms: 1
-* ApplicableHeroAttributes: ESTVHeroAttribute::Engineering
+* ApplicableHeroAttributes: `ESTVHeroAttribute::Engineering`
 * BaseSuccessChance: 0.4
 * LevelSuccessChanceAddition: 0.2
 
 ## Shared Properties
 
-* RequiredAbilityToBuild: `Tech.Engineering.Workshop`/`Tech.Engineering.Workshop.Level2`
 * TechEfficiencyParam: `/Game/STVoyager/ConstructionSideview/Data/DA_TechConfig_Workshop`
 * Level/LevelDamaged: `/Game/STVoyager/ConstructionSideview/RoomInstances/SpecialRooms/Workshop/LevelInstance_Room_Special_Workshop_Level_01.LevelInstance_Room_Special_Workshop_Level_01`
 
 ## Variants
+
+RequiredAbilityToBuild:
+* `Tech.Engineering.Workshop.Level2`
+* `Tech.Engineering.Workshop`
 
 | Name | RequiredResourcesToBuild | bOverrideRepairResources | RequiredResourcesToRepair | EnergyCostWhenActive | CyclesToBuild | bSetDeconstructCyclesDirectly | CyclesToDeconstruct | bSetRepairCyclesDirectly | CyclesToRepair |
 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
